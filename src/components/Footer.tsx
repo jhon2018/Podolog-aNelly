@@ -46,71 +46,73 @@ export default function Footer({ onOpenChatbot }: FooterProps) {
       </div>
 
       {/* Main Footer Grid */}
-      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-4 py-14 sm:px-6 md:grid-cols-3 lg:px-8">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-7 sm:gap-10 px-4 py-10 sm:py-14 sm:px-6 md:grid-cols-3 lg:px-8">
         <div>
           <a
             href="#inicio"
-            className="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight text-white"
+            aria-label={CLINIC_INFO.brandName}
+            className="inline-flex items-center"
           >
-            <BrandLogoMark />
-            <span>{CLINIC_INFO.brandName}</span>
+            <BrandLogoMark variant="dark" />
           </a>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300">
+          <p className="mt-2.5 sm:mt-3 text-xs sm:text-sm leading-relaxed text-slate-300">
             {CLINIC_INFO.tagline}. Especialistas en podología clínica, láser para hongos,
             extracción de uñeros y cuidado integral de pie diabético en Santa Anita.
           </p>
         </div>
 
-        <div>
-          <h3 className="text-sm font-bold text-white">Navegación</h3>
-          <ul className="mt-3 space-y-2.5 text-sm">
-            <li>
-              <a href="#servicios" className="text-slate-300 hover:text-white hover:underline">
-                Servicios podológicos
-              </a>
-            </li>
-            <li>
-              <a href="#consultorio" className="text-slate-300 hover:text-white hover:underline">
-                Nuestro consultorio
-              </a>
-            </li>
-            <li>
-              <a href="#citas" className="text-slate-300 hover:text-white hover:underline">
-                Citas online
-              </a>
-            </li>
-            <li>
-              <a href="#ubicacion" className="text-slate-300 hover:text-white hover:underline">
-                Ubicación y horarios
-              </a>
-            </li>
-          </ul>
-        </div>
+        <div className="grid grid-cols-2 gap-6 md:contents">
+          <div>
+            <h3 className="text-xs sm:text-sm font-bold text-white">Navegación</h3>
+            <ul className="mt-2.5 sm:mt-3 space-y-2 text-xs sm:text-sm">
+              <li>
+                <a href="#servicios" className="text-slate-300 hover:text-white hover:underline">
+                  Servicios podológicos
+                </a>
+              </li>
+              <li>
+                <a href="#consultorio" className="text-slate-300 hover:text-white hover:underline">
+                  Nuestro consultorio
+                </a>
+              </li>
+              <li>
+                <a href="#citas" className="text-slate-300 hover:text-white hover:underline">
+                  Citas online
+                </a>
+              </li>
+              <li>
+                <a href="#ubicacion" className="text-slate-300 hover:text-white hover:underline">
+                  Ubicación y horarios
+                </a>
+              </li>
+            </ul>
+          </div>
 
-        <div>
-          <h3 className="text-sm font-bold text-white">Contacto y dirección</h3>
-          <ul className="mt-3 space-y-2 text-sm text-slate-300 tabular-nums">
-            <li>{CLINIC_INFO.address}</li>
-            <li>{CLINIC_INFO.scheduleWeekdays}</li>
-            <li>WhatsApp: {CLINIC_INFO.whatsappDisplay}</li>
-            <li>Teléfono fijo: {CLINIC_INFO.landlineDisplay}</li>
-            <li>
-              <a
-                href={CLINIC_INFO.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline"
-              >
-                Abrir ubicación en Google Maps
-              </a>
-            </li>
-          </ul>
+          <div>
+            <h3 className="text-xs sm:text-sm font-bold text-white">Contacto y dirección</h3>
+            <ul className="mt-2.5 sm:mt-3 space-y-1.5 sm:space-y-2 text-xs sm:text-sm text-slate-300 tabular-nums">
+              <li>{CLINIC_INFO.address}</li>
+              <li>{CLINIC_INFO.scheduleWeekdays}</li>
+              <li>WhatsApp: {CLINIC_INFO.whatsappDisplay}</li>
+              <li>Fijo: {CLINIC_INFO.landlineDisplay}</li>
+              <li>
+                <a
+                  href={CLINIC_INFO.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-cyan-300 underline-offset-4 hover:text-cyan-200 hover:underline"
+                >
+                  Abrir en Google Maps
+                </a>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      {/* Quiet Bottom Copyright Bar */}
-      <div className="border-t border-slate-800">
-        <div className="mx-auto flex max-w-[1200px] flex-col gap-2 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+      {/* Quiet Bottom Copyright Bar — Extra bottom padding on mobile so floating buttons never cover content */}
+      <div className="border-t border-slate-800 pb-20 sm:pb-0">
+        <div className="mx-auto flex max-w-[1200px] flex-col gap-1.5 px-4 py-5 sm:py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <p>
             © {new Date().getFullYear()} {CLINIC_INFO.brandName} — {CLINIC_INFO.tagline}. Todos
             los derechos reservados.

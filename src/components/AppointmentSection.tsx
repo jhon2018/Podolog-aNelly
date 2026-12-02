@@ -145,7 +145,7 @@ export default function AppointmentSection({
     <section
       id="citas"
       aria-labelledby="titulo-citas"
-      className="w-full bg-white py-20 lg:py-28"
+      className="w-full bg-white py-12 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -155,16 +155,16 @@ export default function AppointmentSection({
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl"
         >
-          <p className="text-sm font-bold text-[#0E7490]">
+          <p className="text-xs sm:text-sm font-bold text-[#0E7490]">
             Citas Online · Integración directa a WhatsApp
           </p>
           <h2
             id="titulo-citas"
-            className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
+            className="mt-1.5 sm:mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
           >
             Agenda tu atención podológica en menos de un minuto
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-700">
+          <p className="mt-2.5 sm:mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
             Elige el servicio, la fecha y el horario que prefieras. Generaremos tu solicitud
             lista para enviarse directamente a nuestro WhatsApp{' '}
             <span className="font-bold text-slate-900 tabular-nums">
@@ -174,10 +174,10 @@ export default function AppointmentSection({
           </p>
         </motion.div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-7 sm:mt-12 grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Online Booking Form */}
-          <div className="rounded-2xl border border-[#dce8ee] bg-white p-6 sm:p-8 lg:col-span-7">
-            <form onSubmit={handleSubmit} noValidate className="space-y-6">
+          <div className="rounded-2xl border border-[#dce8ee] bg-white p-4 sm:p-8 lg:col-span-7">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-6">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label

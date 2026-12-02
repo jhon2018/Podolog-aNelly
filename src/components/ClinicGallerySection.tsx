@@ -36,7 +36,7 @@ export default function ClinicGallerySection() {
     <section
       id="consultorio"
       aria-labelledby="titulo-consultorio"
-      className="w-full border-y border-[#dce8ee] bg-[#f6fafb] py-20 lg:py-28"
+      className="w-full border-y border-[#dce8ee] bg-[#f6fafb] py-12 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -46,25 +46,25 @@ export default function ClinicGallerySection() {
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="max-w-2xl"
         >
-          <p className="text-sm font-bold text-[#C2185B]">
+          <p className="text-xs sm:text-sm font-bold text-[#C2185B]">
             Nuestro consultorio en Santa Anita
           </p>
           <h2
             id="titulo-consultorio"
-            className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
+            className="mt-1.5 sm:mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
           >
             Conoce Podología Nelly antes de tu visita
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-slate-700">
+          <p className="mt-2.5 sm:mt-4 text-sm sm:text-base leading-relaxed text-slate-700">
             Fotografías reales de nuestra identidad, fachada e ingreso en Av. Ruiseñores 504
             para que ubiques fácilmente el consultorio y vengas con total confianza.
           </p>
         </motion.div>
 
         {/* Balanced 2-column showcase: Real Photos + Clinical Guarantees */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-7 sm:mt-12 grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Interactive Real Photo Viewer */}
-          <div className="flex flex-col justify-between gap-4 lg:col-span-7">
+          <div className="flex flex-col justify-between gap-3 sm:gap-4 lg:col-span-7">
             <div className="relative overflow-hidden rounded-2xl border border-[#dce8ee] bg-white">
               <div className="aspect-[16/10] w-full bg-slate-100">
                 {!failedPhotos[activePhoto.id] ? (
@@ -83,17 +83,17 @@ export default function ClinicGallerySection() {
                   </div>
                 )}
               </div>
-              <div className="border-t border-[#dce8ee] bg-white px-5 py-4">
-                <h3 className="text-base font-bold text-slate-900">{activePhoto.title}</h3>
-                <p className="mt-1 text-sm text-slate-700">{activePhoto.caption}</p>
+              <div className="border-t border-[#dce8ee] bg-white px-4 py-3 sm:px-5 sm:py-4">
+                <h3 className="text-sm sm:text-base font-bold text-slate-900">{activePhoto.title}</h3>
+                <p className="mt-0.5 text-xs sm:text-sm text-slate-700">{activePhoto.caption}</p>
               </div>
             </div>
 
-            {/* Thumbnail Strip */}
+            {/* Compact 4-Column Thumbnail Strip even on mobile */}
             <div
               role="group"
               aria-label="Galería de fotografías reales del consultorio"
-              className="grid grid-cols-2 gap-3 sm:grid-cols-4"
+              className="grid grid-cols-4 gap-2 sm:gap-3"
             >
               {CLINIC_PHOTOS.map((photo) => {
                 const isSelected = photo.id === activePhoto.id;
@@ -126,7 +126,7 @@ export default function ClinicGallerySection() {
                         </div>
                       )}
                     </div>
-                    <p className="truncate px-2.5 py-2 text-xs font-semibold text-slate-800">
+                    <p className="truncate px-1.5 sm:px-2.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-semibold text-slate-800">
                       {photo.title}
                     </p>
                   </button>
@@ -136,30 +136,30 @@ export default function ClinicGallerySection() {
           </div>
 
           {/* Clinical Commitments Column */}
-          <div className="flex flex-col justify-between rounded-2xl border border-[#dce8ee] bg-white p-6 sm:p-8 lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-[#dce8ee] bg-white p-5 sm:p-8 lg:col-span-5">
             <div>
-              <p className="text-sm font-bold text-[#0E7490]">Por qué elegirnos</p>
-              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">
+              <p className="text-xs sm:text-sm font-bold text-[#0E7490]">Por qué elegirnos</p>
+              <h3 className="mt-1.5 sm:mt-2 text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
                 Cuidado podológico honesto, higiénico y efectivo
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-700">
+              <p className="mt-2 sm:mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
                 Combinamos experiencia clínica con atención cálida para resolver problemas de
                 uñas, callosidades, hongos y pie diabético en un ambiente seguro.
               </p>
 
-              <div className="mt-8 divide-y divide-[#dce8ee]">
+              <div className="mt-5 sm:mt-8 divide-y divide-[#dce8ee]">
                 {CLINICAL_PILLARS.map((pillar) => {
                   const Icon = pillar.icon;
                   return (
-                    <div key={pillar.title} className="flex gap-4 py-5 first:pt-0 last:pb-0">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf6f8] text-[#0E7490]">
+                    <div key={pillar.title} className="flex gap-3.5 py-4 sm:py-5 first:pt-0 last:pb-0">
+                      <div className="flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-lg bg-[#edf6f8] text-[#0E7490]">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <div>
-                        <h4 className="text-base font-bold text-slate-900">
+                        <h4 className="text-sm sm:text-base font-bold text-slate-900">
                           {pillar.title}
                         </h4>
-                        <p className="mt-1 text-sm leading-relaxed text-slate-700">
+                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-slate-700">
                           {pillar.description}
                         </p>
                       </div>
@@ -169,8 +169,8 @@ export default function ClinicGallerySection() {
               </div>
             </div>
 
-            <div className="mt-8 border-t border-[#dce8ee] pt-6">
-              <p className="text-sm font-medium text-slate-700">
+            <div className="mt-5 sm:mt-8 border-t border-[#dce8ee] pt-4 sm:pt-6">
+              <p className="text-xs sm:text-sm font-medium text-slate-700">
                 ¿Tienes dudas sobre tu caso? Abre nuestro asistente de preguntas frecuentes o
                 agenda directamente tu evaluación gratuita.
               </p>

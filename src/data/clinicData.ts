@@ -8,6 +8,18 @@ export interface HeroSlide {
 
 export type ServiceCategory = 'todos' | 'clinica' | 'unas' | 'familia';
 
+export type BeforeIssueType =
+  | 'fungal'
+  | 'ingrown'
+  | 'diabetic'
+  | 'callus'
+  | 'wart'
+  | 'nail-align'
+  | 'family'
+  | 'orthotic'
+  | 'hydration'
+  | 'pedicure';
+
 export interface PodiatryService {
   id: string;
   index: string;
@@ -19,6 +31,17 @@ export interface PodiatryService {
   duration: string;
   featured?: boolean;
   whatsappText: string;
+  image: string;
+  imageAlt: string;
+  imageFocusClass?: string;
+  beforeIssueType: BeforeIssueType;
+  hotspotX: number; // percentage 0..100 where the main treated zone sits
+  hotspotY: number; // percentage 0..100 where the main treated zone sits
+  beforeConditionTitle: string;
+  beforeConditionNotes: string;
+  afterResultTitle: string;
+  afterResultNotes: string;
+  procedureSteps: string[];
 }
 
 export interface ClinicPhoto {
@@ -65,21 +88,21 @@ export function buildWhatsAppUrl(message: string): string {
 export const HERO_SLIDES: HeroSlide[] = [
   {
     id: 'cuidado-clinico',
-    image: '/src/assets/images/hero_podologia_cuidado_1796169794019.jpg',
+    image: 'src/assets/images/hero_podologia_cuidado_1796169794019.jpg',
     alt: 'Especialista de Podología Nelly realizando evaluación podológica delicada y personalizada',
     caption: 'Atención clínica sin dolor',
     detail: 'Evaluación inicial gratuita con especialistas certificadas',
   },
   {
     id: 'tecnologia-laser',
-    image: '/src/assets/images/hero_podologia_laser_1796169795466.jpg',
+    image: 'src/assets/images/hero_podologia_laser_1796169795466.jpg',
     alt: 'Consultorio moderno de podología con equipamiento láser e instrumental esterilizado',
     caption: 'Tratamiento láser y bioseguridad',
     detail: 'Instrumental esterilizado y tecnología eficaz contra hongos',
   },
   {
     id: 'bienestar-familiar',
-    image: '/src/assets/images/hero_podologia_familia_1796169793835.jpg',
+    image: 'src/assets/images/hero_podologia_familia_1796169793835.jpg',
     alt: 'Pies saludables caminando con alivio y bienestar en un entorno luminoso y tranquilo',
     caption: 'Pies sanos para toda la familia',
     detail: 'Niños, adultos, deportistas, pie diabético y adulto mayor',
@@ -107,6 +130,23 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     featured: true,
     whatsappText:
       'Hola Podología Nelly, deseo agendar una consulta gratuita para el Tratamiento de Hongos con Láser.',
+    image: 'src/assets/images/svc_laser_hongos_1796228423672.jpg',
+    imageAlt:
+      'Especialista aplicando láser terapéutico de precisión sobre la uña del pie en Podología Nelly',
+    beforeIssueType: 'fungal',
+    hotspotX: 52,
+    hotspotY: 51,
+    beforeConditionTitle: 'Antes: Uña opaca con onicomicosis y engrosamiento',
+    beforeConditionNotes:
+      'Lámina ungueal amarillenta, engrosada y debilitada por presencia fúngica persistente.',
+    afterResultTitle: 'Después: Lámina ungueal limpia, sana y regenerada',
+    afterResultNotes:
+      'Crecimiento de uña translúcida, libre de infección fúngica y con tejido periungueal revitalizado.',
+    procedureSteps: [
+      'Evaluación diagnóstica sin costo y limpieza profiláctica de la zona afectada.',
+      'Aplicación focalizada de luz láser térmica que inactiva el hongo bajo la uña sin dolor.',
+      'Control progresivo del crecimiento de la uña nueva y pautas de prevención en casa.',
+    ],
   },
   {
     id: 'extraccion-unero',
@@ -121,6 +161,23 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     featured: true,
     whatsappText:
       'Hola Podología Nelly, necesito atención para Extracción de Uñero. ¿Qué horarios tienen disponibles?',
+    image: 'src/assets/images/svc_extraccion_unero_1796228428400.jpg',
+    imageAlt:
+      'Podóloga liberando con delicadeza el borde lateral de una uña encarnada con instrumental esterilizado',
+    beforeIssueType: 'ingrown',
+    hotspotX: 52,
+    hotspotY: 53,
+    beforeConditionTitle: 'Antes: Borde lateral inflamado y espícula incrustada',
+    beforeConditionNotes:
+      'Enrojecimiento periungueal, presión dolorosa al caminar e inflamación en el surco lateral.',
+    afterResultTitle: 'Después: Surco liberado, desinflamado y sin dolor',
+    afterResultNotes:
+      'Retiro limpio de la espícula incrustada, descompresión inmediata y curación antiséptica.',
+    procedureSteps: [
+      'Asepsia clínica profunda y preparación indolora del canal lateral afectado.',
+      'Extracción precisa únicamente de la espícula incrustada conservando la estética de la uña.',
+      'Aplicación de curación desinflamante y guía de corte preventivo.',
+    ],
   },
   {
     id: 'pie-diabetico',
@@ -134,6 +191,23 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     duration: '45 min',
     whatsappText:
       'Hola Podología Nelly, deseo información y cita para el Tratamiento de Pie Diabético.',
+    image: 'src/assets/images/svc_pie_diabetico_1796228429615.jpg',
+    imageAlt:
+      'Especialista realizando evaluación preventiva de sensibilidad y cuidado de pie diabético en adulto mayor',
+    beforeIssueType: 'diabetic',
+    hotspotX: 51,
+    hotspotY: 56,
+    beforeConditionTitle: 'Antes: Resequedad severa y zonas de hiperpresión plantar',
+    beforeConditionNotes:
+      'Piel frágil con riesgo de microfisuras, hiperqueratosis y sensibilidad disminuida.',
+    afterResultTitle: 'Después: Piel íntegra, protegida y libre de puntos de riesgo',
+    afterResultNotes:
+      'Planta suave, uñas cortadas con técnica atraumática y circulación periférica estimulada.',
+    procedureSteps: [
+      'Evaluación de sensibilidad protectora, pulsos y estado de la piel plantar.',
+      'Corte anatómico de uñas y deslaminación atraumática sin riesgo de heridas.',
+      'Hidratación dermo-protectora y educación preventiva personalizada.',
+    ],
   },
   {
     id: 'profilaxis-callos',
@@ -147,6 +221,23 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     duration: '40 min',
     whatsappText:
       'Hola Podología Nelly, quiero reservar una cita de Profilaxis y Exfoliación de Uñas y Callos.',
+    image: 'src/assets/images/svc_profilaxis_callos_1796228429792.jpg',
+    imageAlt:
+      'Podóloga realizando deslaminación clínica de callosidades y profilaxis profunda en la planta del pie',
+    beforeIssueType: 'callus',
+    hotspotX: 54,
+    hotspotY: 56,
+    beforeConditionTitle: 'Antes: Hiperqueratosis, durezas amarillentas y aspereza',
+    beforeConditionNotes:
+      'Acumulación de queratina endurecida en talón y planta que genera ardor o cansancio al apoyar.',
+    afterResultTitle: 'Después: Piel renovada, lisa y completamente suave',
+    afterResultNotes:
+      'Retiro total de callosidades y canales ungueales limpios con sensación inmediata de frescura.',
+    procedureSteps: [
+      'Higienización, ablandamiento clínico de durezas y limpieza de surcos ungueales.',
+      'Deslaminación indolora de hiperqueratosis y núcleos callosos (helomas).',
+      'Pulido micrométrico, exfoliación renovadora y masaje hidratante.',
+    ],
   },
   {
     id: 'verruga-plantar',
@@ -160,6 +251,24 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     duration: '30 min',
     whatsappText:
       'Hola Podología Nelly, deseo consultar sobre el Tratamiento de Verruga Plantar.',
+    image: 'src/assets/images/svc_laser_hongos_1796228423672.jpg',
+    imageAlt:
+      'Aplicación clínica focalizada para erradicación de verruga plantar con equipamiento podológico',
+    imageFocusClass: 'object-right-bottom',
+    beforeIssueType: 'wart',
+    hotspotX: 52,
+    hotspotY: 52,
+    beforeConditionTitle: 'Antes: Lesión hiperqueratósica dolorosa al pisar',
+    beforeConditionNotes:
+      'Verruga plantar circunscrita que produce dolor punzante al caminar o presionar la zona.',
+    afterResultTitle: 'Después: Tejido sano regenerado sin lesión ni molestia',
+    afterResultNotes:
+      'Erradicación completa de la lesión viral y recuperación de la textura natural de la piel.',
+    procedureSteps: [
+      'Diferenciación clínica entre heloma (callo) y verruga plantar papilomatosa.',
+      'Delaminación superficial indolora y aplicación focalizada del tratamiento erradicador.',
+      'Descarga de presión local y seguimiento hasta la regeneración total de la piel.',
+    ],
   },
   {
     id: 'alineacion-reconstruccion',
@@ -173,6 +282,24 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     duration: '45 min',
     whatsappText:
       'Hola Podología Nelly, me interesa el servicio de Alineación, Corrección o Reconstrucción de Uñas.',
+    image: 'src/assets/images/svc_extraccion_unero_1796228428400.jpg',
+    imageAlt:
+      'Corrección y reconstrucción estética clínica de la lámina ungueal realizada por especialista',
+    imageFocusClass: 'object-center',
+    beforeIssueType: 'nail-align',
+    hotspotX: 52,
+    hotspotY: 53,
+    beforeConditionTitle: 'Antes: Uña curvada, fisurada o con pérdida parcial',
+    beforeConditionNotes:
+      'Curvatura excesiva que presiona los bordes o lámina quebrada tras un golpe o tratamiento previo.',
+    afterResultTitle: 'Después: Uña alineada, simétrica y de aspecto natural',
+    afterResultNotes:
+      'Restauración anatómica del arco ungueal con resinas podológicas biocompatibles.',
+    procedureSteps: [
+      'Preparación higiénica del lecho y bordes de la uña a corregir o reconstruir.',
+      'Colocación de sistema corrector de curvatura (ortonixia) o gel podológico reconstructivo.',
+      'Acabado anatómico natural que permite calzar y caminar con total normalidad.',
+    ],
   },
   {
     id: 'podologia-ninos-geriatrica',
@@ -186,6 +313,23 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     duration: '40 min',
     whatsappText:
       'Hola Podología Nelly, quiero agendar una cita de Podología Infantil o Geriátrica.',
+    image: 'src/assets/images/hero_podologia_cuidado_1796169794019.jpg',
+    imageAlt:
+      'Podóloga brindando atención cálida y delicada a paciente en sillón ergonómico de Podología Nelly',
+    beforeIssueType: 'family',
+    hotspotX: 58,
+    hotspotY: 64,
+    beforeConditionTitle: 'Antes: Uñas difíciles de cortar o molestias al caminar',
+    beforeConditionNotes:
+      'Uñas engrosadas en el adulto mayor o corte inadecuado en niños que causa inflamación.',
+    afterResultTitle: 'Después: Pies cuidados con suavidad, seguridad y alivio',
+    afterResultNotes:
+      'Uñas rebajadas y perfiladas anatómicamente, piel hidratada y pisada cómoda sin dolor.',
+    procedureSteps: [
+      'Recepción cálida en primer piso de fácil acceso y evaluación adaptada a la edad.',
+      'Corte clínico seguro, rebaje indoloro de uñas engrosadas y limpieza suave.',
+      'Orientación a la familia sobre calzado adecuado y cuidado preventivo en casa.',
+    ],
   },
   {
     id: 'ortesicos-plantillas',
@@ -199,6 +343,23 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     duration: '40 min',
     whatsappText:
       'Hola Podología Nelly, deseo asesoría sobre Ortésicos de Silicona y Plantillas Ortopédicas.',
+    image: 'src/assets/images/svc_ortesicos_plantillas_1796228430703.jpg',
+    imageAlt:
+      'Adaptación de ortésico de silicona a medida y plantilla ortopédica anatómica en el pie del paciente',
+    beforeIssueType: 'orthotic',
+    hotspotX: 52,
+    hotspotY: 50,
+    beforeConditionTitle: 'Antes: Roce interdigital, dedos montados y sobrecarga',
+    beforeConditionNotes:
+      'Fricción dolorosa entre los dedos, presión en juanete o cansancio por mal reparto del peso.',
+    afterResultTitle: 'Después: Alineación confortable y amortiguación a medida',
+    afterResultNotes:
+      'Separación anatómica suave con silicona médica y soporte plantar equilibrado.',
+    procedureSteps: [
+      'Análisis biomecánico del apoyo plantar y de la alineación de los dedos.',
+      'Moldeado directo de silicona podológica médica o toma de medidas para plantillas.',
+      'Prueba inmediata de confort dentro del calzado habitual del paciente.',
+    ],
   },
   {
     id: 'reflexologia-ozonoterapia',
@@ -212,6 +373,23 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     duration: '45 min',
     whatsappText:
       'Hola Podología Nelly, me gustaría reservar Reflexología Podal, Hidratación u Ozonoterapia.',
+    image: 'src/assets/images/svc_reflexologia_pedicure_1796228431387.jpg',
+    imageAlt:
+      'Sesión terapéutica de reflexología podal e hidratación profunda realizada por especialista',
+    beforeIssueType: 'hydration',
+    hotspotX: 55,
+    hotspotY: 55,
+    beforeConditionTitle: 'Antes: Talones resecos, grietas y fatiga muscular',
+    beforeConditionNotes:
+      'Piel deshidratada con fisuras en el talón, pesadez circulatoria y tensión acumulada.',
+    afterResultTitle: 'Después: Piel elástica, nutrida y descanso profundo',
+    afterResultNotes:
+      'Sellado de grietas, hidratación intensiva con activos clínicos y relajación articular.',
+    procedureSteps: [
+      'Oxigenación y desinfección mediante ozonoterapia podológica.',
+      'Aplicación de activos emolientes de hidratación profunda para reparar talones.',
+      'Masaje de reflexología podal que estimula puntos reflejos y circulación.',
+    ],
   },
   {
     id: 'pedicure-manicure',
@@ -225,34 +403,52 @@ export const PODIATRY_SERVICES: PodiatryService[] = [
     duration: '45 min',
     whatsappText:
       'Hola Podología Nelly, quiero agendar una cita para Pedicure o Manicure Clínico.',
+    image: 'src/assets/images/svc_profilaxis_callos_1796228429792.jpg',
+    imageAlt:
+      'Acabado clínico impecable de uñas y piel en servicio de pedicure clínico en Podología Nelly',
+    imageFocusClass: 'object-top',
+    beforeIssueType: 'pedicure',
+    hotspotX: 67,
+    hotspotY: 28,
+    beforeConditionTitle: 'Antes: Cutículas resecas, bordes irregulares y opacidad',
+    beforeConditionNotes:
+      'Uñas con desgaste superficial, piel periungueal reseca y falta de uniformidad.',
+    afterResultTitle: 'Después: Acabado estético impecable con salud clínica',
+    afterResultNotes:
+      'Uñas perfiladas, contornos limpios sin cortes agresivos y piel luminosa e hidratada.',
+    procedureSteps: [
+      'Asepsia completa y trabajo delicado de contornos sin lesionar la cutícula protectora.',
+      'Perfilado anatómico, pulido de la superficie ungueal y exfoliación suave.',
+      'Nutrición intensiva de uñas y piel con instrumental 100% esterilizado.',
+    ],
   },
 ];
 
 export const CLINIC_PHOTOS: ClinicPhoto[] = [
   {
     id: 'banner-marca',
-    src: '/assets/aistudio/image_408ad9e7.png',
+    src: 'assets/aistudio/image_408ad9e7.png',
     alt: 'Banner oficial de Podología Nelly — Pies sanos para toda la familia, Av. Ruiseñores 504 Santa Anita, 943 574 731',
     title: 'Identidad Podología Nelly',
     caption: 'Cuidado podológico especializado en Av. Ruiseñores 504, Santa Anita.',
   },
   {
     id: 'fachada-completa',
-    src: '/assets/aistudio/image_c61010c6.png',
+    src: 'assets/aistudio/image_c61010c6.png',
     alt: 'Fachada exterior de Podología Nelly en Av. Ruiseñores 504 con listado completo de servicios podológicos',
     title: 'Nuestro consultorio en Santa Anita',
     caption: 'Acceso directo a nivel de calle con señalética clara de todos los tratamientos.',
   },
   {
     id: 'letrero-principal',
-    src: '/assets/aistudio/image_42b52a38.png',
+    src: 'assets/aistudio/image_42b52a38.png',
     alt: 'Letrero luminoso principal de Podología Nelly Pies Sanos Para Toda La Familia',
     title: 'Fácil de ubicar en Av. Ruiseñores',
     caption: 'Reconoce nuestro letrero principal a pocos pasos de los paraderos de Santa Anita.',
   },
   {
     id: 'ingreso-pagos',
-    src: '/assets/aistudio/image_10acd8de.png',
+    src: 'assets/aistudio/image_10acd8de.png',
     alt: 'Puerta de ingreso de Podología Nelly mostrando aceptación de Visa, Mastercard, Yape y Plin',
     title: 'Ingreso cómodo y múltiples medios de pago',
     caption: 'Aceptamos Visa, Mastercard, Yape, Plin y efectivo para tu comodidad.',

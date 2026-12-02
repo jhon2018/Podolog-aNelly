@@ -11,7 +11,7 @@ export default function LocationSection() {
     <section
       id="ubicacion"
       aria-labelledby="titulo-ubicacion"
-      className="w-full border-t border-[#dce8ee] bg-[#f6fafb] py-20 lg:py-28"
+      className="w-full border-t border-[#dce8ee] bg-[#f6fafb] py-12 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -19,17 +19,17 @@ export default function LocationSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+          className="flex flex-col gap-3.5 sm:gap-4 md:flex-row md:items-end md:justify-between"
         >
           <div className="max-w-2xl">
-            <p className="text-sm font-bold text-[#0E7490]">Ubicación y cómo llegar</p>
+            <p className="text-xs sm:text-sm font-bold text-[#0E7490]">Ubicación y cómo llegar</p>
             <h2
               id="titulo-ubicacion"
-              className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
+              className="mt-1.5 sm:mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
             >
               Encuéntranos en Av. Ruiseñores 504, Santa Anita
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-slate-700">
+            <p className="mt-2 sm:mt-3 text-sm sm:text-base leading-relaxed text-slate-700">
               Consultorio de fácil acceso en Santa Anita, con ingreso directo en primer piso
               pensado para la comodidad de adultos mayores, niños y toda la familia.
             </p>
@@ -39,7 +39,7 @@ export default function LocationSection() {
             href={CLINIC_INFO.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#0E7490] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#155E75] whitespace-nowrap self-start md:self-auto"
+            className="inline-flex min-h-[44px] sm:min-h-[48px] items-center justify-center gap-2 rounded-lg bg-[#0E7490] px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#155E75] whitespace-nowrap self-start md:self-auto"
           >
             <Navigation className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Abrir ruta en Google Maps</span>
@@ -47,15 +47,15 @@ export default function LocationSection() {
           </a>
         </motion.div>
 
-        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
+        <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-5 sm:gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* Interactive Map Embed */}
-          <div className="overflow-hidden rounded-2xl border border-[#dce8ee] bg-white lg:col-span-7 min-h-[380px] flex flex-col">
+          <div className="overflow-hidden rounded-2xl border border-[#dce8ee] bg-white lg:col-span-7 min-h-[260px] sm:min-h-[380px] flex flex-col">
             <iframe
               title="Mapa de ubicación de Podología Nelly en Av. Ruiseñores 504, Santa Anita"
               src={CLINIC_INFO.googleMapsEmbedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-[380px] w-full flex-1 border-0 lg:h-full"
+              className="h-[260px] sm:h-[380px] w-full flex-1 border-0 lg:h-full"
             />
           </div>
 
@@ -65,7 +65,7 @@ export default function LocationSection() {
               <div className="overflow-hidden rounded-xl border border-[#dce8ee] bg-[#edf6f8]">
                 {!signImageError ? (
                   <img
-                    src="/assets/aistudio/image_42b52a38.png"
+                    src="assets/aistudio/image_42b52a38.png"
                     alt="Letrero principal de Podología Nelly en Av. Ruiseñores 504, Santa Anita"
                     referrerPolicy="no-referrer"
                     onError={() => setSignImageError(true)}
