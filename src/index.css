@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  /* Calibrated WCAG AA/AAA High-Contrast Brand Tokens (Podología Nelly) */
+  --color-brand-rose: #c2185b;
+  --color-brand-rose-dark: #9d174d;
+  --color-brand-rose-soft: #fdf2f8;
+  --color-brand-teal: #0e7490;
+  --color-brand-teal-dark: #155e75;
+  --color-brand-teal-soft: #ecfeff;
+  --color-canvas-subtle: #f6fafb;
+  --color-surface-tint: #edf6f8;
+  --color-border-clinical: #dce8ee;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color: #0f172a;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* High-contrast accessible keyboard focus ring across all interactive elements */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #0e7490;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

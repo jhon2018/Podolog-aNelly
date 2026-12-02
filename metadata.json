@@ -1,0 +1,6 @@
+{
+  "name": "Podología Nelly — Pies Sanos Para Toda La Familia",
+  "description": "Centro especializado en podología clínica en Santa Anita. Tratamientos con láser, pie diabético, extracción de uñeros, citas online por WhatsApp y consulta inicial gratis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
